@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About This Program - Understanding AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 100%;
+            max-height: 1600px;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+            color: #333;
+            overflow: hidden;
+        }
+        
+        .page-container {
+            max-width: 900px;
+            margin: 0 auto;
+            height: 1600px;
+            display: flex;
+            flex-direction: column;
+            background-color: white;
+        }
+        
+        .scroll-content {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+        
+        .scroll-content::-webkit-scrollbar { width: 10px; }
+        .scroll-content::-webkit-scrollbar-track { background: #f1f1f1; }
+        .scroll-content::-webkit-scrollbar-thumb { background: #667eea; border-radius: 5px; }
+        .scroll-content::-webkit-scrollbar-thumb:hover { background: #764ba2; }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header h1 { margin: 0 0 10px 0; font-size: 2em; }
+        .header .subtitle { font-size: 1.2em; opacity: 0.95; }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        h3 { color: #764ba2; margin-top: 20px; margin-bottom: 10px; }
+        h4 { color: #555; margin-top: 15px; margin-bottom: 8px; }
+
+        .intro-box {
+            background: linear-gradient(135deg, #e8f4f8 0%, #e3f2fd 100%);
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+            margin-bottom: 20px;
+        }
+
+        .philosophy-box {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #ff9800;
+            margin: 15px 0;
+        }
+
+        .highlight-box {
+            background: #f3e5f5;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #9c27b0;
+            margin: 15px 0;
+        }
+
+        .note-box {
+            background: #fff9c4;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #fbc02d;
+            margin: 15px 0;
+        }
+
+        .note-box::before {
+            content: "💡 Important: ";
+            font-weight: bold;
+            color: #f57c00;
+        }
+
+        .flex-box {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #4caf50;
+            margin: 15px 0;
+        }
+
+        .timing-box {
+            background: #e1f5fe;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #0288d1;
+            margin: 15px 0;
+        }
+
+        .spotlight-box {
+            background: #fce4ec;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #e91e63;
+            margin: 15px 0;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td { padding: 10px; border-bottom: 1px solid #ddd; }
+        tr:hover { background: #f5f5f5; }
+
+        ul, ol { margin: 10px 0; padding-left: 25px; }
+        li { margin: 8px 0; }
+
+        .lesson-type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .lesson-type-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border: 2px solid #667eea;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .lesson-type-card h4 { color: #667eea; margin-top: 0; }
+
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+
+        .print-button:hover { background: #764ba2; }
+        strong { color: #333; }
+
+        @media print {
+            .print-button { display: none; }
+            body { background: white; max-height: none; overflow: visible; }
+            .page-container { height: auto; }
+            .scroll-content { overflow: visible; }
+            .section { page-break-inside: avoid; box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <div class="header">
+            <h1>About This Program</h1>
+            <div class="subtitle">Understanding AI: A Conceptual and Experiential Approach</div>
+            <div style="margin-top: 15px; opacity: 0.9;">Teacher's Implementation Guide</div>
+        </div>
+        
+        <div class="scroll-content">
+            <button class="print-button" onclick="window.print()">🖨️ Print Guide</button>
+
+            <div class="section">
+                <div class="intro-box">
+                    <h2 style="margin-top: 0; border: none; color: #1976d2;">Welcome to Understanding AI</h2>
+                    <p>This course represents a fundamentally different approach to teaching machine learning and artificial intelligence. Rather than targeting computer science or advanced math students, <strong>Understanding AI</strong> brings these critical concepts to social science students through hands-on experimentation, creative application, and critical analysis of AI's societal impact.</p>
+                    <p style="margin-top: 10px;">Your students won't write code or solve complex equations. Instead, they'll become AI researchers—conducting systematic experiments, documenting observations, and developing the literacy skills needed to navigate an AI-shaped world.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Course Structure Overview</h2>
+
+                <h3>0.5 Credit Semester Course</h3>
+                <ul>
+                    <li><strong>Duration:</strong> 16-17 weeks (approximately 88 class days total)</li>
+                    <li><strong>Meeting frequency:</strong> Daily periods (50 minutes recommended)</li>
+                    <li><strong>Credits:</strong> Half credit, typically satisfying social studies elective requirements</li>
+                    <li><strong>Structure:</strong> 8 chapters with 71 core lesson days + built-in flexibility through Spotlights and optional open project days</li>
+                </ul>
+
+                <h3>Five Lesson Types</h3>
+                <p>The course alternates between five distinct lesson types, each serving specific pedagogical purposes:</p>
+
+                <div class="lesson-type-grid">
+                    <div class="lesson-type-card">
+                        <h4>1. Lesson Days (19 total)</h4>
+                        <p><strong>Purpose:</strong> Introduce foundational concepts and terminology</p>
+                        <p><strong>Structure:</strong> Direct instruction, guided discussions, concept exploration</p>
+                        <p><strong>Student role:</strong> Active listening, note-taking, concept processing</p>
+                    </div>
+
+                    <div class="lesson-type-card">
+                        <h4>2. Lab Days (15 total)</h4>
+                        <p><strong>Purpose:</strong> Hands-on experimentation with their AI model</p>
+                        <p><strong>Structure:</strong> Structured experiments with hypothesis testing</p>
+                        <p><strong>Student role:</strong> Active researchers conducting experiments</p>
+                        <p><strong>Key component:</strong> Field journal documentation</p>
+                    </div>
+
+                    <div class="lesson-type-card">
+                        <h4>3. Discussion Days (19 total)</h4>
+                        <p><strong>Purpose:</strong> Analysis, reflection, synthesis, and peer learning</p>
+                        <p><strong>Structure:</strong> Socratic seminars, small group analysis, class debates</p>
+                        <p><strong>Student role:</strong> Critical thinkers, discussion participants</p>
+                    </div>
+
+                    <div class="lesson-type-card">
+                        <h4>4. Project Days (10 total)</h4>
+                        <p><strong>Purpose:</strong> Apply AI collaboration skills to creative writing</p>
+                        <p><strong>Structure:</strong> Structured activities with the AI that build editorial and direction skills</p>
+                        <p><strong>Student role:</strong> Developmental editors directing AI ghost writer</p>
+                    </div>
+
+                    <div class="lesson-type-card">
+                        <h4>5. Assessment Days (8 total)</h4>
+                        <p><strong>Purpose:</strong> Evaluate understanding through formal assessments</p>
+                        <p><strong>Structure:</strong> RAT (practice exam) + Unit Exam using Pyramid format</p>
+                        <p><strong>Coverage:</strong> 4 units, each covering 2 chapters</p>
+                    </div>
+                </div>
+
+                <div class="highlight-box">
+                    <h4>Extra Project Days (Teacher's Discretion)</h4>
+                    <p>Beyond the 10 formal Project Days, you may find it valuable to occasionally dedicate a class period entirely to creative project work — no structured activities, just open time for students to work with their AI on their creative writing.</p>
+                    <p><strong>This is entirely your call.</strong> Consider adding an extra project day when:</p>
+                    <ul>
+                        <li>Students need more time to develop their stories</li>
+                        <li>The project deadline is approaching</li>
+                        <li>Students are making strong progress and need momentum</li>
+                        <li>You've moved quickly through other content and have time available</li>
+                    </ul>
+                    <p>To run one, simply give students open access to their AI platform and let them work. No special lesson or setup required.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Flexibility and Pacing: You Have Breathing Room</h2>
+                
+                <div class="flex-box">
+                    <h3 style="margin-top: 0; color: #2e7d32;">Built-In Flexibility</h3>
+                    <p>This program is designed as a <strong>71-lesson curriculum with multiple sources of built-in flexibility</strong>. This flexibility is intentional and essential.</p>
+                    
+                    <h4>Sources of Flexibility</h4>
+                    <ul>
+                        <li><strong>Spotlight Essays (10 total):</strong> Supplemental readings that extend chapter content. These are optional—content from Spotlights does NOT appear on exams. Use them when time permits or assign as enrichment.</li>
+                        <li><strong>Extra Project Days (your discretion):</strong> When students need more uninterrupted time on their creative writing, consider dedicating a class period to open AI project work. No special lesson needed — just give students access to their AI and let them write.</li>
+                        <li><strong>Natural pacing variation:</strong> Some lessons will move faster than expected, creating additional flex time.</li>
+                    </ul>
+
+                    <h4>Permission to Adjust Pacing</h4>
+                    <p><strong>Quality of learning matters more than speed through curriculum.</strong> If a lesson needs two class periods instead of one, take two periods. Skip a Spotlight if time is tight. If students need more time on their creative writing, dedicate an open project period. The flexibility is built in—use it.</p>
+
+                    <h4>When to Use Flexibility</h4>
+                    <ul>
+                        <li><strong>Technical issues:</strong> If AI platform access is interrupted, don't skip the lab—delay it</li>
+                        <li><strong>Rich discussion emerges:</strong> Students are making connections? Extend the discussion day</li>
+                        <li><strong>Complexity appears:</strong> Some concepts (like training data or bias) may need extra processing time</li>
+                        <li><strong>Assessment prep:</strong> Unit exams are conceptually challenging—allow review time</li>
+                        <li><strong>Project work:</strong> Students need more time on their creative writing? Consider dedicating a class period to open AI project work</li>
+                    </ul>
+                </div>
+
+                <div class="spotlight-box">
+                    <h3 style="margin-top: 0; color: #c2185b;">About Spotlight Essays</h3>
+                    <p>The program includes <strong>10 Spotlight Essays</strong>—supplemental readings that extend beyond the core lessons. These include case studies, deep dives, technology insights, and hands-on activities.</p>
+                    
+                    <h4>Key Points About Spotlights:</h4>
+                    <ul>
+                        <li><strong>Not assessed:</strong> Spotlight content does NOT appear on unit exams</li>
+                        <li><strong>Flexible use:</strong> Assign as homework, use during class, or skip entirely based on time</li>
+                        <li><strong>Enrichment focus:</strong> They add depth and real-world connections without being essential</li>
+                        <li><strong>Student interest:</strong> Consider letting students choose which Spotlights to explore</li>
+                    </ul>
+                    <p style="margin-top: 10px;">Think of Spotlights as side trails that branch off from the main path—valuable for those who want to explore further, but not required for course completion.</p>
+                </div>
+
+                <div class="timing-box">
+                    <h3 style="margin-top: 0; color: #01579b;">About Time Estimates</h3>
+                    <p><strong>Time estimates in lesson materials are approximations to help with planning—not rigid requirements.</strong></p>
+                    
+                    <h4>In Student-Facing Materials:</h4>
+                    <p>You'll notice student lessons generally do not include specific time allocations (like "5 minutes" or "20 minutes"). This is intentional. Different classes move at different paces, and we want to avoid creating artificial pressure to "finish on time."</p>
+                    <p><strong>Communicate timing verbally</strong> or write it on the board based on your class's needs and your professional judgment.</p>
+
+                    <h4>In Teacher Guides:</h4>
+                    <p>Teacher guides DO include suggested time allocations to help you plan your period. However, please note:</p>
+                    <ul>
+                        <li>These estimates are generated by AI without direct classroom experience</li>
+                        <li>They're educated guesses, not empirically tested timings</li>
+                        <li>Your class may need more or less time based on:
+                            <ul>
+                                <li>Student engagement level</li>
+                                <li>Depth of discussion that emerges</li>
+                                <li>Technical issues</li>
+                                <li>Prior knowledge and experience</li>
+                                <li>Class size and dynamics</li>
+                            </ul>
+                        </li>
+                    </ul>
+
+                    <h4>Your Professional Judgment Matters Most</h4>
+                    <p><strong>Trust yourself.</strong> If an activity is generating valuable learning but taking longer than estimated, continue it. If students grasp a concept quickly, move forward. The estimates are guides, not mandates.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Assessment Structure</h2>
+
+                <h3>Unit Exams: The Pyramid Format</h3>
+                <div class="highlight-box">
+                    <p>The course includes <strong>4 Unit Exams</strong>, each covering two chapters:</p>
+                    <ul>
+                        <li><strong>Unit A Exam:</strong> Chapters 1-2</li>
+                        <li><strong>Unit B Exam:</strong> Chapters 3-4</li>
+                        <li><strong>Unit C Exam:</strong> Chapters 5-6</li>
+                        <li><strong>Unit D Exam:</strong> Chapters 7-8</li>
+                    </ul>
+
+                    <h4>The Pyramid Format</h4>
+                    <p>Unit exams use a <strong>Pyramid format</strong> that combines individual accountability with collaborative learning:</p>
+                    <ol>
+                        <li><strong>Individual Phase:</strong> Students complete the exam independently first</li>
+                        <li><strong>Team Phase:</strong> Students then work in small groups to discuss and revise answers</li>
+                        <li><strong>Scoring:</strong> Both individual and team scores contribute to the final grade</li>
+                    </ol>
+                    <p>This format rewards both individual preparation and collaborative problem-solving—skills students will need when working with AI in their careers.</p>
+
+                    <h4>RAT: Readiness Assurance Test (Practice Exam)</h4>
+                    <p>Before each Unit Exam, students complete a <strong>RAT (Readiness Assurance Test)</strong>—a practice exam that:</p>
+                    <ul>
+                        <li>Familiarizes students with the exam format and question types</li>
+                        <li>Identifies areas needing review before the actual exam</li>
+                        <li>Reduces test anxiety through exposure</li>
+                        <li>Can be done the class period before the actual exam</li>
+                    </ul>
+                    <p>This means each unit has <strong>2 assessment days</strong>: one for the RAT and one for the Unit Exam.</p>
+                </div>
+
+                <div class="note-box">
+                    <strong>What's NOT on exams:</strong> Content from Spotlight Essays does not appear on Unit Exams. This allows you to use Spotlights flexibly without worrying about assessment coverage.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Customization: Make This Program Yours</h2>
+                
+                <div class="highlight-box">
+                    <h3 style="margin-top: 0; color: #6a1b9a;">Platform Editing Capabilities</h3>
+                    <p>The PocketLab Notebook platform gives you <strong>full editing control</strong> over every lesson before you assign it to students. You're not locked into a rigid curriculum—you can customize content to match your teaching style, your students' needs, and your classroom context.</p>
+                    
+                    <h4>What You Can Edit:</h4>
+                    <ul>
+                        <li><strong>Remove sections:</strong> If a section doesn't fit your class, delete it</li>
+                        <li><strong>Add content:</strong> Insert additional examples, local connections, or relevant current events</li>
+                        <li><strong>Edit text:</strong> Rewrite paragraphs to match your voice or simplify/complexify language</li>
+                        <li><strong>Add or remove questions:</strong> Adjust the number and type of questions in Chapter Assignments</li>
+                        <li><strong>Reorder activities:</strong> Change the sequence to better fit your pedagogical approach</li>
+                        <li><strong>Modify instructions:</strong> Clarify, expand, or simplify directions as needed</li>
+                    </ul>
+
+                    <h4>Create Multiple Versions</h4>
+                    <p>You can create and save different versions of lessons for:</p>
+                    <ul>
+                        <li><strong>Different class levels:</strong> Honors section gets extensions; standard section gets more scaffolding</li>
+                        <li><strong>Different student needs:</strong> Create modified versions for IEP/504 accommodations</li>
+                        <li><strong>Different pacing:</strong> Year 1 version vs. refined Year 2 version based on what you learned</li>
+                        <li><strong>Experimentation:</strong> Try different approaches and see what works best</li>
+                    </ul>
+
+                    <h4>Base Version Always Available</h4>
+                    <p>No matter how much you customize, you'll always have access to the original base version of each lesson. This means:</p>
+                    <ul>
+                        <li>You can start over if an edit doesn't work out</li>
+                        <li>You can compare your version to the original</li>
+                        <li>You can selectively adopt updates when the base program is revised</li>
+                        <li>New teachers can start with the base version and customize gradually</li>
+                    </ul>
+
+                    <h4>Connection to Grading</h4>
+                    <p>Because you can add or remove questions from Chapter Assignments, the total point values will vary based on your customization. Remember:</p>
+                    <ul>
+                        <li>Perfect score = (Number of questions) × 3</li>
+                        <li>Communicate your point threshold to students at the start of each chapter</li>
+                        <li>Your customization = your grading structure</li>
+                    </ul>
+                </div>
+
+                <div class="philosophy-box">
+                    <h4>Why This Matters</h4>
+                    <p><strong>You know your students.</strong> A lesson that works perfectly for one class might need adjustment for another. An example that resonates in one community might fall flat in another. A pacing that's right in October might be too fast in January.</p>
+                    
+                    <p>This platform treats you as the professional you are—capable of making informed decisions about what your students need. Use that capability.</p>
+
+                    <h4>Common Customizations Teachers Make:</h4>
+                    <ul>
+                        <li><strong>Adding local connections:</strong> "Here's how AI is used in our city's traffic management..."</li>
+                        <li><strong>Updating examples:</strong> Replace outdated references with current ones</li>
+                        <li><strong>Differentiating for ESL students:</strong> Add vocabulary support, simplify instructions</li>
+                        <li><strong>Extending for advanced students:</strong> Add research tasks, deeper analysis questions</li>
+                        <li><strong>Streamlining for time:</strong> Remove optional activities when schedule is tight</li>
+                        <li><strong>Adding scaffolding:</strong> Insert sentence frames, graphic organizers, step-by-step guides</li>
+                    </ul>
+                </div>
+
+                <div class="note-box">
+                    <strong>First time teaching this course?</strong> Consider using the base version for Chapter 1, then customize Chapters 2-8 based on what you learn about your students. You don't need to customize everything immediately.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Course Philosophy</h2>
+
+                <h3>Why Social Sciences?</h3>
+                <div class="philosophy-box">
+                    <p>Social science students are uniquely positioned to understand AI's most important dimensions:</p>
+                    <ul>
+                        <li><strong>Ethical implications</strong> of algorithmic decision-making</li>
+                        <li><strong>Social impact</strong> of AI systems on communities and democracy</li>
+                        <li><strong>Bias and fairness</strong> in machine learning applications</li>
+                        <li><strong>Human behavior</strong> in relationship to AI technology</li>
+                        <li><strong>Policy questions</strong> surrounding AI regulation and governance</li>
+                    </ul>
+                    <p style="margin-top: 15px;">These students may not become AI engineers, but they'll become the citizens, policymakers, journalists, educators, counselors, and community leaders who shape how AI is developed, deployed, and regulated. They need AI literacy as urgently as any computer science major—perhaps more so.</p>
+                </div>
+
+                <h3>The AI-Agnostic Approach</h3>
+                <p>Throughout this course, students conduct systematic experiments with a real-world AI chatbot — opened in a separate browser tab alongside their lesson. This program is designed to work with whichever AI platform your school uses or your district approves.</p>
+
+                <div class="highlight-box">
+                    <h4>Recommended Platforms</h4>
+                    <p>Any of the following work well for this course:</p>
+                    <ul>
+                        <li><strong>Claude</strong> (Anthropic) — claude.ai — tends toward measured, thoughtful responses</li>
+                        <li><strong>ChatGPT</strong> (OpenAI) — chatgpt.com — tends toward enthusiastic, detailed responses</li>
+                        <li><strong>Gemini</strong> (Google) — gemini.google.com — tends toward utility-focused responses</li>
+                    </ul>
+                    <p style="margin-top: 10px;"><strong>Choose one platform and use it consistently throughout the course.</strong> Consistency matters more than which platform you pick — students build understanding by observing patterns over time, and those patterns are clearer when they're always working with the same system.</p>
+
+                    <h4>Platform Differences Are a Teaching Opportunity</h4>
+                    <p>Different AI models have different personalities, tones, and capabilities. If students happen to compare notes with someone using a different platform and notice different responses, that's genuinely interesting — not a problem. Differences between models reflect different training data and design choices, which connects directly to course concepts. Feel free to use these moments.</p>
+
+                    <h4>How Students Access the AI</h4>
+                    <p>Students open their AI platform in a <strong>separate browser tab</strong> alongside the PocketLab lesson. They move back and forth between the lesson instructions and the AI conversation as they work through experiments. This setup applies to all Lab Days and Project Days.</p>
+                </div>
+
+                <div class="note-box">
+                    <strong>Before the course begins:</strong> Confirm with your IT department that your chosen AI platform is accessible on school devices and networks. Some school firewalls restrict AI platforms. Having this sorted in advance prevents disruption during Lab Days.
+                </div>
+
+                <p style="margin-top: 15px;">Students don't just chat with AI — they conduct structured experiments, test hypotheses, and document findings scientifically. This transforms passive consumption into active investigation. The name of the platform matters far less than the quality of the investigation.</p>
+            </div>
+
+            <div class="section">
+                <h2>The Field Journal: Heart of Scientific Learning</h2>
+
+                <h3>What is the Field Journal?</h3>
+                <p>The <strong>Field Journal</strong> is where students document every lab experiment throughout the semester. Think of it as a scientist's lab notebook—a systematic record of hypotheses, observations, analyses, and insights.</p>
+
+                <h3>Why Field Journals Matter</h3>
+                <div class="highlight-box">
+                    <h4>For students:</h4>
+                    <ul>
+                        <li>Transforms scattered AI interactions into systematic investigation</li>
+                        <li>Develops scientific thinking and documentation skills</li>
+                        <li>Creates study resource for assessments</li>
+                        <li>Builds habit of reflective practice</li>
+                        <li>Demonstrates learning progression over time</li>
+                    </ul>
+
+                    <h4>For teachers:</h4>
+                    <ul>
+                        <li>Provides ongoing formative assessment data</li>
+                        <li>Reveals student thinking and misconceptions</li>
+                        <li>Documents student growth across semester</li>
+                        <li>Offers alternative assessment for diverse learners</li>
+                        <li>Creates accountability for lab engagement</li>
+                    </ul>
+                </div>
+
+                <h3>Field Journal Structure</h3>
+                <p>Each lab day includes a structured journal entry with scaffolded prompts. The scaffolding gradually releases over the semester:</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Phase</th>
+                                <th>Chapters</th>
+                                <th>Scaffolding Level</th>
+                                <th>Student Focus</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Early</strong></td>
+                                <td>1-3</td>
+                                <td>Highly structured</td>
+                                <td>Complete hypothesis frameworks provided. Specific observation prompts. Guided analysis. Focus on accurate documentation.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Middle</strong></td>
+                                <td>4-6</td>
+                                <td>Moderate scaffolding</td>
+                                <td>Hypothesis frameworks provided, students fill specifics. Observation categories given. Students connect to broader concepts.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Later</strong></td>
+                                <td>7-8</td>
+                                <td>Minimal scaffolding</td>
+                                <td>Students generate own hypotheses. Self-directed observation and analysis. Independent connections to real-world applications.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Grading Field Journals</h3>
+                <p>Field journals are <strong>NOT graded on "right answers"</strong>—they're graded on:</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Criterion</th>
+                                <th>Weight</th>
+                                <th>What to Look For</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Completeness</strong></td>
+                                <td>40%</td>
+                                <td>All sections attempted. Evidence of effort and engagement. Timely completion.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Specificity</strong></td>
+                                <td>30%</td>
+                                <td>Concrete examples from experiments. Detailed observations (not vague generalizations). Accurate documentation of AI responses.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Thoughtfulness</strong></td>
+                                <td>30%</td>
+                                <td>Evidence of critical thinking. Connections between observations and concepts. Insightful questions and analysis.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="note-box">
+                    <strong>Grading efficiency tip:</strong> Use a simple 3-point scale for each criterion: 3 = Exceeds expectations, 2 = Meets expectations, 1 = Needs improvement. Total: 9 possible points per entry. Quick calculation: (points earned / 9) × 100 = percentage grade.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>The Creative Writing Project: Editor/Ghost Writer Model</h2>
+
+                <h3>Project Overview</h3>
+                <p>Throughout the semester, students develop a creative writing project in collaboration with an AI using a <strong>developmental editor/ghost writer model</strong>. Students act as editors directing the AI as their ghost writer—learning editorial judgment and AI direction rather than traditional writing skills.</p>
+
+                <div class="philosophy-box">
+                    <h4>What's a Ghost Writer?</h4>
+                    <p>In professional publishing, a ghost writer writes content based on someone else's ideas. Many "authored by" books are ghost-written—the credited person provides vision and direction, the ghost writer produces prose.</p>
+                    <p><strong>Student role:</strong> Developmental editor (provides vision, makes creative decisions)<br>
+                    <strong>AI role:</strong> Ghost writer (generates prose based on student direction)</p>
+                </div>
+
+                <h3>The Hybrid Approach</h3>
+                <p>Students can:</p>
+                <ul>
+                    <li>Direct the AI to generate prose scenes</li>
+                    <li>Write some prose themselves</li>
+                    <li>Mix AI-generated and self-written content</li>
+                    <li>Maintain editorial control throughout</li>
+                </ul>
+
+                <h3>Two Types of Project Time</h3>
+                <div class="highlight-box">
+                    <h4>Formal Project Days (10 total)</h4>
+                    <p>These days include <strong>structured activities with the AI</strong> that build specific AI collaboration skills. Students learn techniques for directing AI, evaluating output, and refining their creative vision. However, the structured activities mean less time for pure writing.</p>
+
+                    <h4>Extra Project Days (Your Discretion)</h4>
+                    <p>When students need more uninterrupted time on their creative writing, consider dedicating a class period to open project work. There's no structured lesson or special setup — simply give students access to their AI platform and let them write. How often you do this, and when, is entirely up to your judgment about where your class is in the project and how much time they need.</p>
+                </div>
+
+                <div class="note-box">
+                    Students are assessed on <strong>editorial judgment and AI collaboration skills</strong>, not literary quality. The focus is on how well they direct the AI, evaluate output, and maintain creative vision—not on writing talent.
+                </div>
+
+                <div class="highlight-box">
+                    <h4>A Note on Continuity Between Sessions</h4>
+                    <p>AI chatbots have no memory between conversations. When students start a new session, the AI has no recollection of previous work. To maintain continuity on the creative writing project, students should paste their current story draft into a new conversation at the start of each session. This gives the AI the context it needs to continue as a useful ghost writer.</p>
+                    <p>Establishing this habit early — saving work and re-providing context — is itself a valuable lesson about how AI systems actually work.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Grading Structure and Components</h2>
+
+                <h3>Course Grade Composition</h3>
+                <p>We recommend the semester grade be calculated from five components:</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Component</th>
+                                <th>Weight</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Chapter Assignments</strong></td>
+                                <td>20%</td>
+                                <td>Questions embedded in each lesson (8 chapter assignments total)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Unit Exams</strong></td>
+                                <td>40%</td>
+                                <td>End-of-unit assessments using Pyramid format (4 exams total)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Class Participation</strong></td>
+                                <td>10%</td>
+                                <td>Engagement during lesson and discussion days</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Field Journal</strong></td>
+                                <td>15%</td>
+                                <td>Lab day documentation across all chapters</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Creative Writing Project</strong></td>
+                                <td>15%</td>
+                                <td>Semester-long AI collaboration portfolio</td>
+                            </tr>
+                            <tr style="background: #e8f4f8; font-weight: bold;">
+                                <td><strong>Total</strong></td>
+                                <td>100%</td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>Component 1: Chapter Assignments (20%)</h3>
+                <div class="highlight-box">
+                    <h4>What Is the Chapter Assignment?</h4>
+                    <p>A Chapter Assignment consists of questions embedded within lessons that students answer as they engage with content. These assess comprehension and engagement.</p>
+
+                    <h4>The 4-Point Rubric System</h4>
+                    <p>Teachers grade each question using a simple 4-point scale:</p>
+                    <ul>
+                        <li><strong>1 = Needs Work:</strong> Answer shows minimal understanding or effort</li>
+                        <li><strong>2 = Making Progress:</strong> Answer shows partial understanding with gaps</li>
+                        <li><strong>3 = You Got It:</strong> Answer demonstrates solid understanding (this is the target/perfect score)</li>
+                        <li><strong>4 = Above and Beyond:</strong> Answer shows exceptional insight or connections beyond expectations</li>
+                    </ul>
+
+                    <div class="note-box">
+                        A score of <strong>3 ("You Got It")</strong> is considered perfect/100%. Students who earn a 3 on every question have fully mastered the material. A score of 4 is reserved for truly exceptional work that goes beyond what was asked.
+                    </div>
+
+                    <h4>Point Threshold for 100%</h4>
+                    <p>The point threshold for earning 100% on a Chapter Assignment = <strong>Number of Questions × 3</strong></p>
+                    <p><strong>Example:</strong> If Chapter 2 has 40 questions:</p>
+                    <ul>
+                        <li>Perfect score (100%) = 40 questions × 3 = 120 points</li>
+                        <li>Student who earns all 3s = 120 points = 100%</li>
+                        <li>Student who earns mix of 3s and 4s = more than 120 points = 100% or extra credit at your discretion</li>
+                    </ul>
+
+                    <h4>There Are 8 Chapter Assignments</h4>
+                    <p>Since there are 8 chapters in the course, students complete 8 Chapter Assignments over the semester.</p>
+                </div>
+
+                <h3>Component 2: Unit Exams (40%)</h3>
+                <div class="highlight-box">
+                    <p>Unit Exams are formal assessments given at the end of every two chapters (4 exams total). These use the <strong>Pyramid format</strong> combining individual and team phases.</p>
+                    <p>Each exam is preceded by a <strong>RAT (Readiness Assurance Test)</strong> practice exam.</p>
+                    <p>We recommend <strong>each exam counts equally</strong> toward the 40% total for this component.</p>
+                </div>
+
+                <h3>Component 3: Class Participation (10%)</h3>
+                <div class="highlight-box">
+                    <p>Class Participation includes:</p>
+                    <ul>
+                        <li>Active engagement during Lesson Days and Discussion Days</li>
+                        <li>Quality of contributions to class dialogue</li>
+                        <li>Collaborative work during group activities</li>
+                        <li>Professional conduct during Lab Days</li>
+                    </ul>
+                </div>
+
+                <h3>Component 4: Field Journal (15%)</h3>
+                <div class="highlight-box">
+                    <p>Field Journal entries document all lab experiments. Graded on completeness, specificity, and thoughtfulness—not "right answers."</p>
+                    <p>See the Field Journal section above for detailed grading information.</p>
+                </div>
+
+                <h3>Component 5: Creative Writing Project (15%)</h3>
+                <div class="highlight-box">
+                    <p>Assessed on quality of AI collaboration, editorial judgment, and demonstration of AI literacy skills—NOT on literary quality.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Classroom Setup and Technology Requirements</h2>
+
+                <h3>Technology Needs (Per Student)</h3>
+                <div class="highlight-box">
+                    <h4>Required:</h4>
+                    <ul>
+                        <li>Device with internet access (laptop, Chromebook, or tablet)</li>
+                        <li>Access to PocketLab Notebook platform</li>
+                        <li>Access to your chosen AI platform (Claude, ChatGPT, or Gemini) in a separate browser tab</li>
+                    </ul>
+
+                    <h4>Optional but helpful:</h4>
+                    <ul>
+                        <li>Printer access for journal entries (if students prefer physical journals)</li>
+                        <li>Second monitor/screen for side-by-side work — particularly useful on Lab Days when students need to view lesson instructions and the AI simultaneously</li>
+                        <li>Headphones for focused individual work</li>
+                    </ul>
+                </div>
+
+                <div class="note-box">
+                    <strong>Data privacy notes:</strong> Students interact with publicly available AI platforms (Claude, ChatGPT, or Gemini). Review the privacy policy of your chosen platform before the course begins, and remind students not to share personal identifying information in their AI experiments. Your school or district may have guidance on approved AI platforms.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Common Teacher Questions</h2>
+
+                <h3>"I'm not a computer science teacher. Can I really teach this?"</h3>
+                <p><strong>Yes, absolutely.</strong> This course is designed for social science teachers, not CS teachers. You don't need to understand how neural networks work at a technical level—you need to facilitate student discovery of how AI behaves and impacts society.</p>
+
+                <h3>"Which AI platform should I use?"</h3>
+                <p><strong>Any of the major platforms work.</strong> Claude (claude.ai), ChatGPT (chatgpt.com), and Gemini (gemini.google.com) are all suitable. Choose based on what your school approves, what students can access without creating accounts (some platforms offer guest access), and any district guidance on AI tools. Once you choose, stick with it for consistency.</p>
+
+                <h3>"What if lessons take longer than expected?"</h3>
+                <p><strong>Use your built-in flexibility.</strong> Spotlights are optional and not assessed. If a lesson needs more time, take more time. If students need more writing time on their projects, dedicate an open period to that. Quality of learning matters more than speed through materials.</p>
+
+                <h3>"How accurate are the time estimates?"</h3>
+                <p><strong>They're educated guesses.</strong> Time estimates in teacher guides are AI-generated approximations without direct classroom testing. Adjust based on your class's needs. Your professional judgment supersedes any estimate.</p>
+
+                <h3>"What if students ask technical questions I can't answer?"</h3>
+                <p>This is an opportunity, not a problem. Respond with: "That's a great question. Let's design an experiment to investigate it." You're teaching scientific thinking, not memorized facts.</p>
+
+                <h3>"How much time does grading field journals take?"</h3>
+                <p>With practice, expect 15-20 minutes per set of 25 journals using the rubric approach. That's roughly 30-40 seconds per entry.</p>
+
+                <h3>"What if my school blocks the AI platform?"</h3>
+                <p>Work with your IT department <strong>before the course starts</strong> to confirm access to your chosen platform. If one platform is blocked, try another — Claude, ChatGPT, and Gemini each have different network footprints. Explain this is an educational AI literacy course, not recreational AI use. Most districts are supportive once the educational context is clear.</p>
+
+                <h3>"Do I have to use all the Spotlight Essays?"</h3>
+                <p><strong>No.</strong> Spotlights are supplemental and their content does not appear on exams. Use them when time permits, assign them as optional enrichment, or skip them entirely if your schedule is tight.</p>
+
+                <h3>"What's the difference between Project Days and Extra Project Days?"</h3>
+                <p><strong>Project Days</strong> are formal lessons with structured activities that build specific AI collaboration skills — students work through guided exercises with the AI as part of a defined lesson. <strong>Extra Project Days</strong> aren't a formal lesson type — they're simply class periods you choose to dedicate to open creative writing time. When your students need more uninterrupted time on their projects, give them access to their AI and let them write. No lesson, no structure required.</p>
+
+                <h3>"Will it matter that different students use different AI platforms?"</h3>
+                <p>For most purposes, no — the experiments and concepts work with any major AI chatbot. If you want maximum consistency, specify one platform for the whole class. If students happen to use different platforms and notice different responses, treat it as a bonus learning opportunity about how model design affects behavior.</p>
+            </div>
+
+            <div class="section">
+                <h2>Your Role as Facilitator</h2>
+
+                <h3>What This Course Asks of You</h3>
+                <p><strong>You are a guide, not a sage.</strong> Your job isn't to have all the answers about AI—it's to:</p>
+                <ul>
+                    <li><strong>Facilitate student discovery</strong> through structured experiments</li>
+                    <li><strong>Ask probing questions</strong> that deepen thinking</li>
+                    <li><strong>Create safe space</strong> for intellectual risk-taking</li>
+                    <li><strong>Model curiosity</strong> about how technology works</li>
+                    <li><strong>Foster critical analysis</strong> of AI's societal impact</li>
+                    <li><strong>Support diverse learners</strong> in developing new skills</li>
+                    <li><strong>Use flexibility wisely</strong> to ensure quality learning</li>
+                </ul>
+
+                <h3>You've Got This</h3>
+                <p>If you're reading this guide, you're already doing the most important thing: preparing thoughtfully. Trust the structure, trust your students, trust yourself, and <strong>use your flexibility</strong> when lessons need more time.</p>
+                <p style="font-size: 1.2em; color: #667eea; font-weight: 600; margin-top: 20px;">Welcome to Understanding AI. Let's begin.</p>
+            </div>
+
+            <div class="section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <h2 style="color: white; border-bottom: 3px solid white; margin-top: 0;">Ready to Start?</h2>
+                <p style="font-size: 1.1em; margin-top: 20px;"><strong>Next:</strong> Teacher's Guide for Lesson 1.1 - Three Kinds of Intelligence</p>
+                <p style="margin-top: 15px; opacity: 0.9;"><strong>Remember:</strong> Spotlights are optional. When students need more time on their creative projects, a dedicated open writing period is always an option. Use the flexibility built into this program to ensure quality learning.</p>
+            </div>
+
+        </div><!-- End scroll-content -->
+    </div><!-- End page-container -->
+
+</body>
+</html>
