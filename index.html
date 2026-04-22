@@ -197,6 +197,39 @@
         .print-button:hover { background: #764ba2; }
         strong { color: #333; }
 
+        .nav-bar {
+            background: rgba(0,0,0,0.2);
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.92);
+            color: #5a3fa0;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8em;
+            font-weight: 600;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            white-space: nowrap;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+
+        .nav-btn:hover {
+            background: white;
+            color: #4527a0;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+            transform: translateY(-1px);
+        }
+
         @media print {
             .print-button { display: none; }
             body { background: white; max-height: none; overflow: visible; }
@@ -213,19 +246,34 @@
             <div class="subtitle">Understanding AI: A Conceptual and Experiential Approach</div>
             <div style="margin-top: 15px; opacity: 0.9;">Teacher's Implementation Guide</div>
         </div>
+
+        <div class="nav-bar">
+            <a class="nav-btn" href="#welcome" onclick="scrollTo('welcome')">Welcome</a>
+            <a class="nav-btn" href="#structure" onclick="scrollTo('structure')">Course Structure</a>
+            <a class="nav-btn" href="#flexibility" onclick="scrollTo('flexibility')">Flexibility & Pacing</a>
+            <a class="nav-btn" href="#assessment" onclick="scrollTo('assessment')">Assessment</a>
+            <a class="nav-btn" href="#customization" onclick="scrollTo('customization')">Customization</a>
+            <a class="nav-btn" href="#philosophy" onclick="scrollTo('philosophy')">Philosophy</a>
+            <a class="nav-btn" href="#field-journal" onclick="scrollTo('field-journal')">Field Journal</a>
+            <a class="nav-btn" href="#creative-project" onclick="scrollTo('creative-project')">Creative Project</a>
+            <a class="nav-btn" href="#grading" onclick="scrollTo('grading')">Grading</a>
+            <a class="nav-btn" href="#tech" onclick="scrollTo('tech')">Tech Setup</a>
+            <a class="nav-btn" href="#ai-access" onclick="scrollTo('ai-access')">Choosing an AI</a>
+            <a class="nav-btn" href="#faq" onclick="scrollTo('faq')">FAQs</a>
+        </div>
         
         <div class="scroll-content">
             <button class="print-button" onclick="window.print()">🖨️ Print Guide</button>
 
-            <div class="section">
+            <div class="section" id="welcome">
                 <div class="intro-box">
                     <h2 style="margin-top: 0; border: none; color: #1976d2;">Welcome to Understanding AI</h2>
-                    <p>This course represents a fundamentally different approach to teaching machine learning and artificial intelligence. Rather than targeting computer science or advanced math students, <strong>Understanding AI</strong> brings these critical concepts to social science students through hands-on experimentation, creative application, and critical analysis of AI's societal impact.</p>
+                    <p>This course represents a fundamentally different approach to teaching machine learning and artificial intelligence. While this program is certainly applicable to computer science, <strong>Understanding AI</strong> also brings these critical concepts to social science and CTE students through hands-on experimentation, creative application, and critical analysis of AI's societal impact. Further, this program introduces writing with AI as a skill that can be taught in tandem with language arts.</p>
                     <p style="margin-top: 10px;">Your students won't write code or solve complex equations. Instead, they'll become AI researchers—conducting systematic experiments, documenting observations, and developing the literacy skills needed to navigate an AI-shaped world.</p>
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="structure">
                 <h2>Course Structure Overview</h2>
 
                 <h3>0.5 Credit Semester Course</h3>
@@ -291,7 +339,7 @@
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="flexibility">
                 <h2>Flexibility and Pacing: You Have Breathing Room</h2>
                 
                 <div class="flex-box">
@@ -361,7 +409,7 @@
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="assessment">
                 <h2>Assessment Structure</h2>
 
                 <h3>Unit Exams: The Pyramid Format</h3>
@@ -399,7 +447,7 @@
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="customization">
                 <h2>Customization: Make This Program Yours</h2>
                 
                 <div class="highlight-box">
@@ -465,7 +513,7 @@
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="philosophy">
                 <h2>Course Philosophy</h2>
 
                 <h3>Why Social Sciences?</h3>
@@ -508,7 +556,7 @@
                 <p style="margin-top: 15px;">Students don't just chat with AI — they conduct structured experiments, test hypotheses, and document findings scientifically. This transforms passive consumption into active investigation. The name of the platform matters far less than the quality of the investigation.</p>
             </div>
 
-            <div class="section">
+            <div class="section" id="field-journal">
                 <h2>The Field Journal: Heart of Scientific Learning</h2>
 
                 <h3>What is the Field Journal?</h3>
@@ -608,7 +656,7 @@
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="creative-project">
                 <h2>The Creative Writing Project: Editor/Ghost Writer Model</h2>
 
                 <h3>Project Overview</h3>
@@ -650,7 +698,7 @@
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="grading">
                 <h2>Grading Structure and Components</h2>
 
                 <h3>Course Grade Composition</h3>
@@ -761,7 +809,7 @@
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="tech">
                 <h2>Classroom Setup and Technology Requirements</h2>
 
                 <h3>Technology Needs (Per Student)</h3>
@@ -786,8 +834,63 @@
                 </div>
             </div>
 
-            <div class="section">
+            <div class="section" id="ai-access">
+                <h2>AI Access: What Teachers Need to Know</h2>
+
+                <p>One of the practical realities of teaching this course without a school-contracted AI platform is that students need access to an AI chatbot — and the question of how they get that access is worth thinking through before Day 1.</p>
+
+                <div class="highlight-box">
+                    <h3 style="margin-top: 0; color: #6a1b9a;">The Good News: Free Options Exist</h3>
+                    <p>Students can access capable AI chatbots for free, without requiring a school contract. Here are the main options:</p>
+
+                    <h4>Claude (claude.ai) — Recommended</h4>
+                    <p>Free accounts available. Claude is the recommended platform for this course for one important reason: it has a native <strong>Artifacts feature</strong> that generates and displays prose as a separate, saveable document alongside the conversation. This closely mirrors the two-document workflow (dialogue + story artifact) described in the creative writing project. Students can create free personal accounts.</p>
+
+                    <h4>ChatGPT (chatgpt.com)</h4>
+                    <p>Free tier available. Students can create personal accounts at no cost. The free tier (GPT-4o) is highly capable and works well for all lab experiments and project work. No built-in artifact download feature, but students can copy and paste generated prose into their own document.</p>
+
+                    <h4>Gemini (gemini.google.com)</h4>
+                    <p>Free with a Google account. Many students already have Google accounts through school Google Workspace — Gemini may be accessible to them with zero additional setup. Worth checking with your IT department, as some districts have Gemini enabled for students by default.</p>
+                </div>
+
+                <div class="philosophy-box">
+                    <h3 style="margin-top: 0;">Personal Accounts vs. School-Managed Accounts</h3>
+                    <p>The key distinction is who owns the account:</p>
+                    <ul>
+                        <li><strong>Personal accounts</strong> (students sign up on their own) — no school contract required. Students interact with the platform on their own behalf, just as they might use Google or YouTube. The school isn't managing or endorsing the platform.</li>
+                        <li><strong>School-managed accounts</strong> — require the school or district to establish agreements with the AI provider, which triggers FERPA/COPPA compliance requirements and may require IT and legal review.</li>
+                    </ul>
+                    <p style="margin-top: 10px;">For most implementations of this course, students using <strong>personal accounts on personal or school devices</strong> is the path of least resistance. Frame it the way schools frame calculator use or personal Google accounts — students use the tool, the school isn't managing the specific platform relationship.</p>
+                </div>
+
+                <div class="timing-box">
+                    <h3 style="margin-top: 0; color: #01579b;">Practical Recommendations Before Day 1</h3>
+                    <ol>
+                        <li><strong>Check what students already have.</strong> Many high schoolers already have personal ChatGPT or Google accounts. A quick survey before the course starts reveals what's already in the room.</li>
+                        <li><strong>Test platform access on school devices/networks.</strong> Some school firewalls block AI platforms. Know this before Lab Day 1, not during it. Claude, ChatGPT, and Gemini have different network footprints — if one is blocked, try another.</li>
+                        <li><strong>Talk to your IT department.</strong> Explain this is a formal AI literacy course, not recreational AI use. Most districts are supportive once the educational context is clear. Ask specifically about Gemini, since many schools already have Google Workspace.</li>
+                        <li><strong>Choose one platform and communicate it.</strong> Tell students before the course begins which platform you're using and how to access it. If accounts are needed, give students time to create them before the first Lab Day.</li>
+                        <li><strong>Have a backup plan.</strong> If a student can't access the primary platform, have an alternative ready. If Claude is your primary, have ChatGPT or Gemini as backup.</li>
+                    </ol>
+                </div>
+
+                <div class="spotlight-box">
+                    <h3 style="margin-top: 0; color: #c2185b;">A Candid Note on Implementation Friction</h3>
+                    <p>It's worth being honest: the original version of this program used a dedicated AI system (Alia) that solved three problems simultaneously — FERPA compliance, pedagogical consistency, and zero setup friction for students and teachers. Without it, each of those becomes something you navigate yourself.</p>
+                    <p style="margin-top: 10px;">That said, the tradeoff is real-world experience. Students who learn to use Claude, ChatGPT, or Gemini are learning tools they'll actually encounter outside school. And the AI literacy skills this course builds — knowing when to trust AI, how to prompt effectively, how to evaluate AI output — apply regardless of which platform students use.</p>
+                    <p style="margin-top: 10px;"><strong>The bottom line:</strong> There is some setup friction compared to a fully managed platform. Plan for it, address it before Day 1, and it becomes a one-time hurdle rather than an ongoing problem.</p>
+                </div>
+
+                <div class="note-box">
+                    <strong>For the creative writing project specifically:</strong> If you choose Claude as your platform, students can use the Artifacts feature to generate and save prose directly. If you use ChatGPT or Gemini, establish the copy-paste-to-document habit from the very first Project Day. Either approach works — the key is that students save their generated prose between sessions, since AI chatbots have no memory between conversations.
+                </div>
+            </div>
+
+            <div class="section" id="faq">
                 <h2>Common Teacher Questions</h2>
+
+                <h3>"Does my school need a contract with an AI company?"</h3>
+                <p><strong>Not necessarily.</strong> If students use personal accounts on platforms like Claude, ChatGPT, or Gemini, no school contract is required — the student relationship is with the platform directly, not the school. A contract becomes necessary only if the school is managing accounts or using AI through school-controlled systems. See the "AI Access" section earlier in this guide for a full breakdown.</p>
 
                 <h3>"I'm not a computer science teacher. Can I really teach this?"</h3>
                 <p><strong>Yes, absolutely.</strong> This course is designed for social science teachers, not CS teachers. You don't need to understand how neural networks work at a technical level—you need to facilitate student discovery of how AI behaves and impacts society.</p>
@@ -849,5 +952,23 @@
         </div><!-- End scroll-content -->
     </div><!-- End page-container -->
 
+    <script>
+        function scrollTo(id) {
+            const el = document.getElementById(id);
+            const container = document.querySelector('.scroll-content');
+            if (el && container) {
+                const offset = el.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop - 10;
+                container.scrollTo({ top: offset, behavior: 'smooth' });
+            }
+        }
+        // Override default anchor behavior to use custom scroller
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const id = this.getAttribute('href').replace('#', '');
+                scrollTo(id);
+            });
+        });
+    </script>
 </body>
 </html>
